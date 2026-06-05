@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZB Plumbing & Roofing – Pakenham</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --blue: #1a6bb5;
+    --sky: #4aa3e8;
+    --ice: #c8e8ff;
+    --white: #f5f9ff;
+    --grey: #8fa5ba;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(10,22,40,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(74,163,232,0.15);
+  }
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 1.4rem; letter-spacing: 0.04em;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--sky); }
+  .nav-cta {
+    background: var(--blue);
+    color: white; font-weight: 600; font-size: 0.85rem;
+    padding: 0.55rem 1.2rem; border-radius: 4px;
+    text-decoration: none; letter-spacing: 0.05em;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--sky); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 7rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+
+  /* animated pipe SVG background */
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    overflow: hidden;
+  }
+  .hero-bg svg {
+    position: absolute; width: 100%; height: 100%;
+    opacity: 0.06;
+  }
+
+  /* diagonal accent */
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: -10vw;
+    width: 55vw; height: 100%;
+    background: linear-gradient(135deg, var(--blue) 0%, transparent 70%);
+    clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%);
+    opacity: 0.18;
+  }
+
+  .hero-inner { max-width: 900px; position: relative; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(74,163,232,0.12);
+    border: 1px solid rgba(74,163,232,0.3);
+    border-radius: 100px;
+    padding: 0.35rem 1rem;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em;
+    color: var(--sky); text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--sky);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(3.5rem, 10vw, 7.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  h1 .accent { color: var(--sky); display: block; }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: var(--grey);
+    max-width: 520px;
+    line-height: 1.6;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-actions {
+    margin-top: 2.5rem;
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--blue);
+    color: white; font-weight: 700; font-size: 1rem;
+    padding: 0.9rem 2rem; border-radius: 5px;
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 0 30px rgba(26,107,181,0.4);
+  }
+  .btn-primary:hover { background: var(--sky); transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1.5px solid rgba(74,163,232,0.4);
+    color: var(--ice); font-weight: 600; font-size: 1rem;
+    padding: 0.9rem 2rem; border-radius: 5px;
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--sky); color: var(--sky); }
+
+  .hero-stats {
+    margin-top: 3.5rem;
+    display: flex; gap: 2.5rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 2.4rem; color: var(--sky);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--grey); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.2rem; }
+
+  /* ── WATER DROP ANIMATION ── */
+  .drop-wrap {
+    position: absolute; right: 5vw; top: 50%; transform: translateY(-50%);
+    width: min(38vw, 420px); opacity: 0.9;
+    animation: fadeUp 0.8s 0.2s ease both;
+    pointer-events: none;
+  }
+  .drop-wrap svg { width: 100%; height: auto; }
+
+  @media (max-width: 768px) {
+    .drop-wrap { display: none; }
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 5rem 2rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--sky);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: clamp(2.2rem, 5vw, 3.5rem);
+    line-height: 1; margin-bottom: 3rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: rgba(74,163,232,0.08);
+    border: 1px solid rgba(74,163,232,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .service-card {
+    background: rgba(10,22,40,0.9);
+    padding: 2rem 1.8rem;
+    transition: background 0.25s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    height: 2px; width: 0;
+    background: var(--sky);
+    transition: width 0.3s ease;
+  }
+  .service-card:hover { background: rgba(26,107,181,0.12); }
+  .service-card:hover::after { width: 100%; }
+
+  .service-icon {
+    font-size: 2rem; margin-bottom: 1rem;
+    display: block;
+  }
+  .service-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1.3rem; letter-spacing: 0.02em;
+    margin-bottom: 0.6rem;
+  }
+  .service-card p { font-size: 0.88rem; color: var(--grey); line-height: 1.6; }
+
+  /* ── WHY US ── */
+  .why {
+    padding: 5rem 2rem;
+    background: linear-gradient(180deg, transparent, rgba(26,107,181,0.06), transparent);
+  }
+  .why-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center;
+  }
+  @media (max-width: 768px) { .why-inner { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+  .why-features { display: flex; flex-direction: column; gap: 1.5rem; }
+  .feature {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+  }
+  .feature-icon {
+    flex-shrink: 0;
+    width: 42px; height: 42px;
+    border-radius: 8px;
+    background: rgba(74,163,232,0.12);
+    border: 1px solid rgba(74,163,232,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .feature-text h4 {
+    font-weight: 700; font-size: 1rem; margin-bottom: 0.3rem;
+  }
+  .feature-text p { font-size: 0.85rem; color: var(--grey); line-height: 1.5; }
+
+  /* ── REVIEWS ── */
+  .reviews {
+    padding: 5rem 2rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.2rem; margin-top: 2.5rem;
+  }
+  .review-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(74,163,232,0.12);
+    border-radius: 8px;
+    padding: 1.6rem;
+    transition: border-color 0.2s;
+  }
+  .review-card:hover { border-color: rgba(74,163,232,0.35); }
+  .stars { color: var(--sky); font-size: 0.85rem; margin-bottom: 0.8rem; }
+  .review-text { font-size: 0.88rem; color: #b0c8e0; line-height: 1.65; margin-bottom: 1rem; }
+  .reviewer { font-size: 0.78rem; font-weight: 600; color: var(--grey); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* ── SERVICE AREA ── */
+  .area {
+    padding: 5rem 2rem;
+    border-top: 1px solid rgba(74,163,232,0.08);
+  }
+  .area-inner { max-width: 1100px; margin: 0 auto; text-align: center; }
+  .area-chips {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem;
+    margin-top: 2rem;
+  }
+  .chip {
+    background: rgba(74,163,232,0.08);
+    border: 1px solid rgba(74,163,232,0.2);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.82rem; color: var(--ice);
+    letter-spacing: 0.03em;
+  }
+
+  /* ── CTA STRIP ── */
+  .cta-strip {
+    margin: 0 2rem 5rem;
+    max-width: 1100px; margin-left: auto; margin-right: auto;
+    background: linear-gradient(135deg, var(--blue) 0%, #0d3d6e 100%);
+    border-radius: 12px;
+    padding: 3rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+    position: relative; overflow: hidden;
+  }
+  .cta-strip::before {
+    content: '';
+    position: absolute; right: -60px; top: -60px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .cta-strip h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: clamp(1.8rem, 4vw, 2.5rem);
+    line-height: 1.1;
+  }
+  .cta-strip p { color: var(--ice); font-size: 0.95rem; margin-top: 0.4rem; }
+  .cta-right { display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-end; }
+  .cta-phone {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 1.9rem;
+    color: white; text-decoration: none; letter-spacing: 0.02em;
+  }
+  .cta-phone:hover { color: var(--ice); }
+  .cta-email { font-size: 0.82rem; color: rgba(200,232,255,0.7); text-decoration: none; }
+  .cta-email:hover { color: var(--ice); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(74,163,232,0.08);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.78rem; color: rgba(143,165,186,0.6);
+  }
+  footer span { color: var(--grey); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* scroll fade-in */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ZB <span>Plumbing & Roofing</span></div>
+  <a href="tel:0402772128" class="nav-cta">📞 Call Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <svg viewBox="0 0 1200 700" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <!-- pipe grid -->
+      <line x1="0" y1="200" x2="400" y2="200" stroke="#4aa3e8" stroke-width="8"/>
+      <line x1="400" y1="200" x2="400" y2="500" stroke="#4aa3e8" stroke-width="8"/>
+      <line x1="400" y1="500" x2="1200" y2="500" stroke="#4aa3e8" stroke-width="8"/>
+      <line x1="700" y1="0" x2="700" y2="200" stroke="#4aa3e8" stroke-width="8"/>
+      <line x1="700" y1="200" x2="1000" y2="200" stroke="#4aa3e8" stroke-width="8"/>
+      <line x1="1000" y1="200" x2="1000" y2="700" stroke="#4aa3e8" stroke-width="8"/>
+      <circle cx="400" cy="200" r="14" fill="#4aa3e8"/>
+      <circle cx="400" cy="500" r="14" fill="#4aa3e8"/>
+      <circle cx="700" cy="200" r="14" fill="#4aa3e8"/>
+      <circle cx="1000" cy="200" r="14" fill="#4aa3e8"/>
+      <circle cx="1000" cy="500" r="14" fill="#4aa3e8"/>
+    </svg>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Pakenham's Most Trusted Tradie
+    </div>
+    <h1>Pipes.<br>Roofs.<br><span class="accent">Fixed Right.</span></h1>
+    <p class="hero-sub">Same-day plumbing, roofing repairs & hot water solutions across South East Melbourne — from Pakenham to Phillip Island.</p>
+    <div class="hero-actions">
+      <a href="tel:0402772128" class="btn-primary">📞 0402 772 128</a>
+      <a href="mailto:zbplumbing-roofing@outlook.com" class="btn-outline">✉ Get a Free Quote</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Emergency Response</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5★</div>
+        <div class="stat-label">Rated on Google</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">Same<br style="display:none"> Day</div>
+        <div class="stat-label">Service Available</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- decorative water drop -->
+  <div class="drop-wrap">
+    <svg viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="dropGrad" cx="40%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#4aa3e8" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#0a3d6e" stop-opacity="0.5"/>
+        </radialGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="8" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <path d="M150 20 C150 20 40 160 40 260 C40 330 88 380 150 380 C212 380 260 330 260 260 C260 160 150 20 150 20Z"
+            fill="url(#dropGrad)" filter="url(#glow)" opacity="0.85"/>
+      <!-- house silhouette inside drop -->
+      <path d="M120 300 L120 240 L100 240 L150 190 L200 240 L180 240 L180 300 Z"
+            fill="rgba(255,255,255,0.15)"/>
+      <rect x="138" y="265" width="24" height="35" fill="rgba(255,255,255,0.2)" rx="2"/>
+      <rect x="126" y="245" width="18" height="14" fill="rgba(255,255,255,0.2)" rx="2"/>
+      <rect x="156" y="245" width="18" height="14" fill="rgba(255,255,255,0.2)" rx="2"/>
+    </svg>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="reveal">
+    <div class="section-label">What we do</div>
+    <h2 class="section-title">Every Job.<br>Done Properly.</h2>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <span class="service-icon">🏠</span>
+      <h3>Roof Repairs & Installation</h3>
+      <p>COLORBOND® steel, tiles, metal roofing. Emergency leak repairs, full re-roofs, tile-to-metal conversions. Strict Australian building standards on every job.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🚿</span>
+      <h3>General Plumbing</h3>
+      <p>Leaky taps, dodgy flush, burst pipes — we fix it and move on. Residential and commercial, no job too small.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔥</span>
+      <h3>Hot Water Systems</h3>
+      <p>Cold shower? Not on our watch. Burst unit or failing system, we'll get your hot water running again fast. Heat pump specialists.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔍</span>
+      <h3>Leak Detection</h3>
+      <p>Hidden leaks cost you money. We've got the tools to find them early before minor issues become major problems.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🚰</span>
+      <h3>Blocked Drains</h3>
+      <p>Kitchen sinks, bathroom drains, stormwater systems and main sewer lines. Fast, clean unblocking with tools that keep your pipes flowing.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🛁</span>
+      <h3>Bathroom Renovations</h3>
+      <p>Relocating pipes, installing new fixtures, waterproofing compliance. We work with your tilers and builders to keep it seamless.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💧</span>
+      <h3>Water Filtration</h3>
+      <p>Clean, great-tasting water straight from your tap. Whole-home and under-sink filter systems installed with care.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">⚡</span>
+      <h3>24/7 Emergency</h3>
+      <p>Emergencies don't wait for business hours and neither do we. Same-day response across South East Melbourne, any time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ZB -->
+<section class="why">
+  <div class="why-inner">
+    <div class="reveal">
+      <div class="section-label">Why ZB?</div>
+      <h2 class="section-title">Neighbours<br>You Can<br><span style="color:var(--sky)">Count On.</span></h2>
+      <p style="color:var(--grey);font-size:0.95rem;line-height:1.7;margin-top:1rem;">Zac and the team are Pakenham locals. We show up when we say we will, do the job right the first time, and leave your place clean. No shortcuts. No comebacks.</p>
+    </div>
+    <div class="why-features reveal">
+      <div class="feature">
+        <div class="feature-icon">✅</div>
+        <div class="feature-text">
+          <h4>Licensed & Insured</h4>
+          <p>Fully qualified tradesmen with comprehensive coverage on every job.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⏰</div>
+        <div class="feature-text">
+          <h4>On Time, Every Time</h4>
+          <p>We show up when we say we will. No waiting around for unreliable tradies.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔧</div>
+        <div class="feature-text">
+          <h4>First Time Fix</h4>
+          <p>Every job done properly first time — no shortcuts, no callbacks needed.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">💬</div>
+        <div class="feature-text">
+          <h4>Clear Communication</h4>
+          <p>From quote to completion, you'll always know where things stand.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🏡</div>
+        <div class="feature-text">
+          <h4>Local Knowledge</h4>
+          <p>Based in Pakenham, we know the area and can reach you fast — day or night.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <div class="reveal">
+    <div class="section-label">What customers say</div>
+    <h2 class="section-title">5-Star Reviews.</h2>
+  </div>
+  <div class="reviews-grid reveal">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Zac was great. Solved an issue we've had for a long time. Communication was fantastic. Highly recommend."</p>
+      <div class="reviewer">Verified Customer</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"I have used Zac a few times, he is excellent, reliable and great value. Would highly recommend him."</p>
+      <div class="reviewer">Repeat Customer</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Excellent! Great job completed swiftly. Friendly, yet professional. Communicated every step from quote to completion."</p>
+      <div class="reviewer">Local Homeowner</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Called Zac for a burst hot water unit — attended within 4 hours, quoted and repaired same day. 5/5 stars, referred him to friends."</p>
+      <div class="reviewer">Emergency Call-Out</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Had a leak in my kitchen sink. Arrived right on time, professional and very thorough. Really impressed — would definitely recommend."</p>
+      <div class="reviewer">Kitchen Repair</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Helped with gas heater and central heating too. Amazingly good and fast service, great communication and broad knowledge of the work!"</p>
+      <div class="reviewer">Gas & Heating Job</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREA -->
+<section class="area">
+  <div class="area-inner reveal">
+    <div class="section-label">Coverage</div>
+    <h2 class="section-title">South East Melbourne & Beyond</h2>
+    <p style="color:var(--grey);margin-top:0.5rem;font-size:0.95rem;">From Seaford to San Remo, Moe to Phillip Island. Homes, businesses, real estate call-outs.</p>
+    <div class="area-chips">
+      <span class="chip">Pakenham</span>
+      <span class="chip">Officer</span>
+      <span class="chip">Berwick</span>
+      <span class="chip">Cranbourne</span>
+      <span class="chip">Clyde</span>
+      <span class="chip">Narre Warren</span>
+      <span class="chip">Drouin</span>
+      <span class="chip">Warragul</span>
+      <span class="chip">Seaford</span>
+      <span class="chip">Phillip Island</span>
+      <span class="chip">San Remo</span>
+      <span class="chip">Moe</span>
+      <span class="chip">+ All South East Suburbs</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="cta-strip reveal" style="margin: 0 2rem 5rem; max-width:1060px; margin-left:auto; margin-right:auto;">
+  <div>
+    <h2>Got a job that needs doing?</h2>
+    <p>Call Zac directly or fire through an email for a free quote.</p>
+  </div>
+  <div class="cta-right">
+    <a href="tel:0402772128" class="cta-phone">0402 772 128</a>
+    <a href="mailto:zbplumbing-roofing@outlook.com" class="cta-email">zbplumbing-roofing@outlook.com</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>ZB Plumbing & Roofing</span> · Pakenham, Victoria 3810 · Licensed & Insured<br>
+  <span style="opacity:0.5;font-size:0.72rem;">ABN available on request · Serving all of South East Melbourne</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
